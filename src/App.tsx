@@ -1,62 +1,25 @@
 import { useState } from 'react'
 
-// Esto es un login medio torcido - no valida nada bien
+
 export default function App() {
-  // Estados medio desprolijos
+  
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-  const [logueado, setLogueado] = useState(false) // false = no logueado
-  const [error, setError] = useState('') // mensaje de error
+  const [error, setError] = useState('') 
 
-  // Función medio cualquiera
+ 
   const handleLogin = () => {
-    // No valida un carajo, acepta cualquier cosa
+    
     if (email && password) {
-      setLogueado(true)
-      setError('')
+      // Aquí puedes agregar tu lógica de autenticación
+      // Por ahora solo guarda el email en localStorage
+      localStorage.setItem('userEmail', email)
+      window.location.reload()
     } else {
       setError('Completá los campos boludo')
     }
   }
 
-  // Logout también medio any
-  const handleLogout = () => {
-    setLogueado(false)
-    setEmail('')
-    setPassword('')
-  }
-
-  // Si está logueado, muestra esto medio desprolijo
-  if (logueado) {
-    return (
-      <div style={{
-        background: '#1a1a2e',
-        minHeight: '100vh',
-        padding: '50px',
-        fontFamily: 'Arial, sans-serif'
-      }}>
-        <h1 style={{ color: 'white', textShadow: '2px 2px black' }}>
-          BIENVENIDO {email.toUpperCase()}!!!
-        </h1>
-        <button
-          onClick={handleLogout}
-          style={{
-            background: '#e94560',
-            border: 'none',
-            padding: '15px 30px',
-            fontSize: '20px',
-            cursor: 'pointer',
-            marginTop: '20px',
-            color: '#fff'
-          }}
-        >
-          SALIR
-        </button>
-      </div>
-    )
-  }
-
-  // Si no está logueado, muestra el login medio trucho
   return (
     <div style={{
       background: '#16213e',
@@ -133,10 +96,6 @@ export default function App() {
         >
           ENTRAR
         </button>
-
-        <p style={{ fontSize: '12px', textAlign: 'center', marginTop: '20px', color: '#fff' }}>
-          ¿No tenés cuenta? <a href="#" style={{ color: '#e94560' }}>Hace click acá</a>
-        </p>
       </div>
     </div>
   )
